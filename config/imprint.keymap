@@ -6,6 +6,16 @@
 #include <dt-bindings/zmk/pointing.h>
 #include <dt-bindings/zmk/rgb.h>
 
+// Layer order (higher index wins when several layers are active):
+//   0 default_layer
+//   1 Numpad_Nav_Layer
+//   2 Auto_Mouse_Layer        - right trackball, see zip_temp_layer below
+//   3 factory_test
+//   4 Gaming                  - toggled with Keyboard_Control + G
+//   5 Game_Fn                 - held from the Gaming thumb cluster
+//   6 Keyboard_Control        - kept on top so its keys (and the Gaming
+//                               toggle) always work, even while gaming
+
 / {
     chosen { zmk,physical-layout = &physical_layout_imprint_number_row_full_bottom_row; };
     keymap {
@@ -19,7 +29,7 @@
 &kp LSHFT  &kp Z   &kp X     &kp C     &kp V     &kp B               &kp N      &kp M     &kp COMMA  &kp DOT   &kp FSLH  &kp RSHFT
 &trans     &trans  &kp LGUI  &kp LALT  &trans                                   &trans    &kp LBKT   &kp RBKT  &trans    &trans
                                        &kp RET   &kp DEL  &kp ESC    &kp GRAVE  &kp BSPC  &kp SPACE
-                                       &kp LGUI  &mo 1    &mo 2      &kp CAPS   &mo 2     &mo 1
+                                       &kp LGUI  &mo 1    &mo 6      &kp CAPS   &mo 6     &mo 1
             >;
         };
 
@@ -32,18 +42,6 @@
 &trans   &trans  &trans  &kp N0  &trans                            &kp C_PREV  &kp C_PP  &kp C_NEXT  &kp C_MUTE  &kp C_VOL_DN
                                  &trans  &trans  &trans    &trans  &trans      &trans
                                  &trans  &trans  &trans    &trans  &trans      &trans
-            >;
-        };
-
-        Keyboard_Control_Layer {
-            bindings = <
-&bt BT_CLR   &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4              &trans          &rgb_ug RGB_TOG  &rgb_ug RGB_EFF  &trans           &trans           &trans
-&sys_reset   &trans        &trans        &trans        &trans        &studio_unlock            &studio_unlock  &rgb_ug RGB_HUI  &rgb_ug RGB_SAI  &rgb_ug RGB_BRI  &rgb_ug RGB_SPI  &sys_reset
-&bootloader  &trans        &trans        &trans        &trans        &trans                    &trans          &rgb_ug RGB_HUD  &rgb_ug RGB_SAD  &rgb_ug RGB_BRD  &rgb_ug RGB_SPD  &bootloader
-&trans       &trans        &trans        &trans        &trans        &trans                    &trans          &trans           &trans           &trans           &trans           &trans
-&trans       &trans        &trans        &trans        &trans                                                  &trans           &trans           &trans           &trans           &trans
-                                                       &trans        &trans          &trans    &trans          &trans           &trans
-                                                       &trans        &trans          &trans    &trans          &trans           &trans
             >;
         };
 
@@ -70,15 +68,59 @@
                                 &kp N7  &kp N8  &kp N9    &kp N0  &kp N1  &kp N2
             >;
         };
+
+        // Physical ESDF + A-sprint, sending each game's default keys so no
+        // in-game rebinding is needed: E/S/D/F -> W/A/S/D, A -> Shift,
+        // G -> E (use), T -> F, B -> G, Z -> Ctrl (crouch). Keys pushed off
+        // their spot land on W (T), outer home (B) and outer bottom (Z).
+        // Left thumbs: Space, Ctrl, F13 (push-to-talk) / E, Game_Fn, Control.
+        // No Windows key anywhere. Right half is unchanged.
+        Gaming {
+            bindings = <
+&kp ESC  &kp N1     &kp N2  &kp N3   &kp N4  &kp N5            &trans  &trans  &trans  &trans  &trans  &trans
+&kp TAB  &kp Q      &kp T   &kp W    &kp R   &kp F             &trans  &trans  &trans  &trans  &trans  &trans
+&kp B    &kp LSHFT  &kp A   &kp S    &kp D   &kp E             &trans  &trans  &trans  &trans  &trans  &trans
+&kp Z    &kp LCTRL  &kp X   &kp C    &kp V   &kp G             &trans  &trans  &trans  &trans  &trans  &trans
+&trans   &trans     &none   &kp LALT &trans                            &trans  &trans  &trans  &trans  &trans
+                                     &kp SPACE  &kp LCTRL  &kp F13    &trans  &trans  &trans
+                                     &kp E      &mo 5      &mo 6      &trans  &trans  &trans
+            >;
+        };
+
+        // Held from the Gaming thumb cluster: right-half game keys on the
+        // left hand, plus FancyZones layouts 1-6 (Win+Ctrl+Alt+1-6).
+        Game_Fn {
+            bindings = <
+&kp LG(LC(LA(N1)))  &kp LG(LC(LA(N2)))  &kp LG(LC(LA(N3)))  &kp LG(LC(LA(N4)))  &kp LG(LC(LA(N5)))  &kp LG(LC(LA(N6)))            &trans  &trans  &trans  &trans  &trans  &trans
+&trans              &kp Y               &kp U               &kp I               &kp O               &kp P                         &trans  &trans  &trans  &trans  &trans  &trans
+&kp M               &kp H               &kp J               &kp K               &kp L               &kp N                         &trans  &trans  &trans  &trans  &trans  &trans
+&trans              &kp F1              &kp F2              &kp F3              &kp F4              &kp F5                        &trans  &trans  &trans  &trans  &trans  &trans
+&kp N6              &kp N7              &kp N8              &kp N9              &kp N0                                                    &trans  &trans  &trans  &trans  &trans
+                                                            &trans              &trans              &trans              &trans  &trans  &trans
+                                                            &trans              &trans              &trans              &trans  &trans  &trans
+            >;
+        };
+
+        Keyboard_Control_Layer {
+            bindings = <
+&bt BT_CLR   &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4              &trans          &rgb_ug RGB_TOG  &rgb_ug RGB_EFF  &trans           &trans           &trans
+&sys_reset   &trans        &trans        &trans        &trans        &studio_unlock            &studio_unlock  &rgb_ug RGB_HUI  &rgb_ug RGB_SAI  &rgb_ug RGB_BRI  &rgb_ug RGB_SPI  &sys_reset
+&bootloader  &trans        &trans        &trans        &trans        &tog 4                    &trans          &rgb_ug RGB_HUD  &rgb_ug RGB_SAD  &rgb_ug RGB_BRD  &rgb_ug RGB_SPD  &bootloader
+&trans       &trans        &trans        &trans        &trans        &trans                    &trans          &trans           &trans           &trans           &trans           &trans
+&trans       &trans        &trans        &trans        &trans                                                  &trans           &trans           &trans           &trans           &trans
+                                                       &trans        &trans          &trans    &trans          &trans           &trans
+                                                       &trans        &trans          &trans    &trans          &trans           &trans
+            >;
+        };
     };
 };
 
 // right hand trackball configuration
 
 &trackball_peripheral_listener {
-    //     activate layer 3 within 500ms of the trackball moving
+    //     activate layer 2 (Auto_Mouse_Layer) within 500ms of the trackball moving
 
-    input-processors = <&zip_temp_layer 3 500>;
+    input-processors = <&zip_temp_layer 2 500>;
 };
 
 //left hand trackball configuration
