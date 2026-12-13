@@ -8,13 +8,16 @@
 
 // Layer order (higher index wins when several layers are active):
 //   0 default_layer
-//   1 Numpad_Nav_Layer
+//   1 Numpad_Nav_Layer        - hold a Numpad thumb key, or Settings + N to lock
 //   2 Auto_Mouse_Layer        - right trackball, see zip_temp_layer below
 //   3 factory_test
-//   4 Gaming                  - toggled with Keyboard_Control + G
+//   4 Gaming                  - Settings + G
 //   5 Game_Fn                 - held from the Gaming thumb cluster
-//   6 Keyboard_Control        - kept on top so its keys (and the Gaming
-//                               toggle) always work, even while gaming
+//   6 Settings                - hold the bottom-left corner key; kept on top
+//                               so it works the same in every mode
+//
+// Switching modes is always "hold Settings, tap one key":
+//   G = Gaming, N = Numpad lock, resting (top-left) thumb key = home.
 
 / {
     chosen { zmk,physical-layout = &physical_layout_imprint_number_row_full_bottom_row; };
@@ -23,13 +26,13 @@
 
         default_layer {
             bindings = <
-&kp EQUAL  &kp N1  &kp N2    &kp N3    &kp N4    &kp N5              &kp N6     &kp N7    &kp N8     &kp N9    &kp N0    &kp MINUS
-&kp TAB    &kp Q   &kp W     &kp E     &kp R     &kp T               &kp Y      &kp U     &kp I      &kp O     &kp P     &kp BSLH
-&kp LCTRL  &kp A   &kp S     &kp D     &kp F     &kp G               &kp H      &kp J     &kp K      &kp L     &kp SEMI  &kp SQT
-&kp LSHFT  &kp Z   &kp X     &kp C     &kp V     &kp B               &kp N      &kp M     &kp COMMA  &kp DOT   &kp FSLH  &kp RSHFT
-&trans     &trans  &kp LGUI  &kp LALT  &trans                                   &trans    &kp LBKT   &kp RBKT  &trans    &trans
-                                       &kp RET   &kp DEL  &kp ESC    &kp GRAVE  &kp BSPC  &kp SPACE
-                                       &kp LGUI  &mo 1    &mo 6      &kp CAPS   &mo 6     &mo 1
+&kp EQUAL  &kp N1    &kp N2     &kp N3    &kp N4     &kp N5              &kp N6     &kp N7    &kp N8     &kp N9    &kp N0    &kp MINUS
+&kp TAB    &kp Q     &kp W      &kp E     &kp R      &kp T               &kp Y      &kp U     &kp I      &kp O     &kp P     &kp BSLH
+&kp LCTRL  &kp A     &kp S      &kp D     &kp F      &kp G               &kp H      &kp J     &kp K      &kp L     &kp SEMI  &kp SQT
+&kp LSHFT  &kp Z     &kp X      &kp C     &kp V      &kp B               &kp N      &kp M     &kp COMMA  &kp DOT   &kp FSLH  &kp RSHFT
+&mo 6      &kp LEFT  &kp GRAVE  &kp LALT  &kp RIGHT                                 &kp UP    &kp LBKT   &kp RBKT  &kp DOWN  &trans
+                                          &kp RET    &kp DEL  &kp ESC    &kp TAB    &kp BSPC  &kp SPACE
+                                          &kp LGUI   &mo 1    &kp LSHFT  &kp RCTRL  &kp RSHFT &mo 1
             >;
         };
 
@@ -73,42 +76,46 @@
         // in-game rebinding is needed: E/S/D/F -> W/A/S/D, A -> Shift,
         // G -> E (use), T -> F, B -> G, Z -> Ctrl (crouch). Keys pushed off
         // their spot land on W (T), outer home (B) and outer bottom (Z).
-        // Left thumbs: Space, Ctrl, F13 (push-to-talk) / E, Game_Fn, Control.
-        // No Windows key anywhere. Right half is unchanged.
+        // Left thumbs: Space, Ctrl, F13 (push-to-talk) / E, Game_Fn, (open).
+        // No Windows key in this layer. Right half and Settings corner are
+        // unchanged.
         Gaming {
             bindings = <
-&kp ESC  &kp N1     &kp N2  &kp N3   &kp N4  &kp N5            &trans  &trans  &trans  &trans  &trans  &trans
-&kp TAB  &kp Q      &kp T   &kp W    &kp R   &kp F             &trans  &trans  &trans  &trans  &trans  &trans
-&kp B    &kp LSHFT  &kp A   &kp S    &kp D   &kp E             &trans  &trans  &trans  &trans  &trans  &trans
-&kp Z    &kp LCTRL  &kp X   &kp C    &kp V   &kp G             &trans  &trans  &trans  &trans  &trans  &trans
-&trans   &trans     &none   &kp LALT &trans                            &trans  &trans  &trans  &trans  &trans
-                                     &kp SPACE  &kp LCTRL  &kp F13    &trans  &trans  &trans
-                                     &kp E      &mo 5      &mo 6      &trans  &trans  &trans
+&kp ESC  &kp N1     &kp N2  &kp N3    &kp N4  &kp N5            &trans  &trans  &trans  &trans  &trans  &trans
+&kp TAB  &kp Q      &kp T   &kp W     &kp R   &kp F             &trans  &trans  &trans  &trans  &trans  &trans
+&kp B    &kp LSHFT  &kp A   &kp S     &kp D   &kp E             &trans  &trans  &trans  &trans  &trans  &trans
+&kp Z    &kp LCTRL  &kp X   &kp C     &kp V   &kp G             &trans  &trans  &trans  &trans  &trans  &trans
+&trans   &trans     &trans  &kp LALT  &trans                            &trans  &trans  &trans  &trans  &trans
+                                      &kp SPACE  &kp LCTRL  &kp F13    &trans  &trans  &trans
+                                      &kp E      &mo 5      &none      &trans  &trans  &trans
             >;
         };
 
-        // Held from the Gaming thumb cluster: right-half game keys on the
-        // left hand, plus FancyZones layouts 1-6 (Win+Ctrl+Alt+1-6).
+        // Held from the Gaming thumb cluster: number row gives 6-0, right-half
+        // game keys on the left hand, F1-F5, music (play/pause, volume) and
+        // FancyZones layouts 1-4 (Win+Ctrl+Alt+1-4) on the bottom row.
         Game_Fn {
             bindings = <
-&kp LG(LC(LA(N1)))  &kp LG(LC(LA(N2)))  &kp LG(LC(LA(N3)))  &kp LG(LC(LA(N4)))  &kp LG(LC(LA(N5)))  &kp LG(LC(LA(N6)))            &trans  &trans  &trans  &trans  &trans  &trans
-&trans              &kp Y               &kp U               &kp I               &kp O               &kp P                         &trans  &trans  &trans  &trans  &trans  &trans
-&kp M               &kp H               &kp J               &kp K               &kp L               &kp N                         &trans  &trans  &trans  &trans  &trans  &trans
-&trans              &kp F1              &kp F2              &kp F3              &kp F4              &kp F5                        &trans  &trans  &trans  &trans  &trans  &trans
-&kp N6              &kp N7              &kp N8              &kp N9              &kp N0                                                    &trans  &trans  &trans  &trans  &trans
-                                                            &trans              &trans              &trans              &trans  &trans  &trans
-                                                            &trans              &trans              &trans              &trans  &trans  &trans
+&kp C_PP      &kp N6              &kp N7              &kp N8              &kp N9              &kp N0            &trans  &trans  &trans  &trans  &trans  &trans
+&kp C_VOL_UP  &kp Y               &kp U               &kp I               &kp O               &kp P             &trans  &trans  &trans  &trans  &trans  &trans
+&kp M         &kp H               &kp J               &kp K               &kp L               &kp N             &trans  &trans  &trans  &trans  &trans  &trans
+&kp C_VOL_DN  &kp F1              &kp F2              &kp F3              &kp F4              &kp F5            &trans  &trans  &trans  &trans  &trans  &trans
+&trans        &kp LG(LC(LA(N1)))  &kp LG(LC(LA(N2)))  &kp LG(LC(LA(N3)))  &kp LG(LC(LA(N4)))                    &trans  &trans  &trans  &trans  &trans
+                                                      &trans              &trans              &trans            &trans  &trans  &trans
+                                                      &trans              &trans              &trans            &trans  &trans  &trans
             >;
         };
 
-        Keyboard_Control_Layer {
+        // Hold the bottom-left corner key. Mode switches: G = Gaming,
+        // N = Numpad lock, resting (top-left) thumb = home. C = Caps Lock.
+        Settings {
             bindings = <
 &bt BT_CLR   &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4              &trans          &rgb_ug RGB_TOG  &rgb_ug RGB_EFF  &trans           &trans           &trans
 &sys_reset   &trans        &trans        &trans        &trans        &studio_unlock            &studio_unlock  &rgb_ug RGB_HUI  &rgb_ug RGB_SAI  &rgb_ug RGB_BRI  &rgb_ug RGB_SPI  &sys_reset
-&bootloader  &trans        &trans        &trans        &trans        &tog 4                    &trans          &rgb_ug RGB_HUD  &rgb_ug RGB_SAD  &rgb_ug RGB_BRD  &rgb_ug RGB_SPD  &bootloader
-&trans       &trans        &trans        &trans        &trans        &trans                    &trans          &trans           &trans           &trans           &trans           &trans
+&bootloader  &trans        &trans        &trans        &trans        &to 4                     &trans          &rgb_ug RGB_HUD  &rgb_ug RGB_SAD  &rgb_ug RGB_BRD  &rgb_ug RGB_SPD  &bootloader
+&trans       &trans        &trans        &kp CAPS      &trans        &trans                    &to 1           &trans           &trans           &trans           &trans           &trans
 &trans       &trans        &trans        &trans        &trans                                                  &trans           &trans           &trans           &trans           &trans
-                                                       &trans        &trans          &trans    &trans          &trans           &trans
+                                                       &to 0         &trans          &trans    &trans          &trans           &trans
                                                        &trans        &trans          &trans    &trans          &trans           &trans
             >;
         };
