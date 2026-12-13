@@ -76,7 +76,8 @@
         // in-game rebinding is needed: E/S/D/F -> W/A/S/D, A -> Shift,
         // G -> E (use), T -> F, B -> G, Z -> Ctrl (crouch). Keys pushed off
         // their spot land on W (T), outer home (B) and outer bottom (Z).
-        // Left thumbs: Space, Ctrl, F13 (push-to-talk) / E, Game_Fn, (open).
+        // Left thumbs: Space, Ctrl, F13 (push-to-talk) / E, Game_Fn, Alt
+        // (Witcher dodge, BG3 highlight).
         // No Windows key in this layer. Right half and Settings corner are
         // unchanged.
         Gaming {
@@ -87,7 +88,7 @@
 &kp Z    &kp LCTRL  &kp X   &kp C     &kp V   &kp G             &trans  &trans  &trans  &trans  &trans  &trans
 &trans   &trans     &trans  &kp LALT  &trans                            &trans  &trans  &trans  &trans  &trans
                                       &kp SPACE  &kp LCTRL  &kp F13    &trans  &trans  &trans
-                                      &kp E      &mo 5      &none      &trans  &trans  &trans
+                                      &kp E      &mo 5      &kp LALT   &trans  &trans  &trans
             >;
         };
 
